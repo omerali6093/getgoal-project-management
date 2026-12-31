@@ -1,0 +1,22 @@
+# TeamFlow
+
+Built: sign-in, team, projects, task creation and start. Not yet: files, submissions, reviews, comments, notifications, profile, tests.
+
+Needs Node 22 and MySQL 8.
+
+    cd server && cp .env.example .env   # edit values
+    npm install && npm run migrate -- --name init && npm run seed && npm run dev
+
+    cd web && cp .env.example .env.local
+    npm install && npm run dev          # http://localhost:3000
+
+Sign in as manager@teamflow.local with your SEED_PASSWORD.
+Production: `npm run build && npm start` in each folder (run `npx prisma migrate deploy` first).
+
+## API (/api/auth)
+- POST /login `{email,password}`: returns user and access token, sets refresh cookie
+- POST /refresh: rotates the refresh cookie
+- POST /logout
+- GET /me: needs `Authorization: Bearer <token>`
+
+In production, serve web and API from the same site (the cookie is SameSite=Strict).
