@@ -92,12 +92,12 @@ export default function Login () {
           src={getgoalLogo}
           alt='GetGoal logo'
           priority
-          className='h-auto w-48 object-contain'
+          className='h-auto w-35 object-contain mt-[-60px]'
         />
-        <p className='m-0 text-[26px] font-semibold text-[#e0f4ff]'>
+        <p className='m-0 text-[22px] font-semibold bg-gradient-to-b from-[#BDEBFF] to-[#7CCBFF] bg-clip-text text-transparent'>
           GetGoal Workspace
         </p>
-        <p className='m-0 text-[#e0f4ff]'>Work together. Get more done.</p>
+        <p className='m-0 text-[14px] text-[#e0f4ff]'>Work together. Get more done.</p>
       </aside>
       {user ? (
         <section className='relative grid min-h-[260px] content-center gap-[14px] rounded-[22px] border border-white/[0.08] bg-[#0b111dd9] p-9 shadow-[0_14px_30px_#0008]'>
