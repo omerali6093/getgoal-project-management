@@ -13,7 +13,7 @@ const hash = (token: string) => createHash("sha256").update(token).digest("hex")
 
 async function issue(userId: string) {
   const user = await db.user.findUniqueOrThrow({ where: { id: userId },
-    select: { id: true, name: true, email: true, role: true, department: true } });
+    select: { id: true, name: true, email: true } });
   const refreshToken = randomBytes(48).toString("hex");
   await db.refreshToken.create({ data: { userId, tokenHash: hash(refreshToken), expiresAt: new Date(Date.now() + REFRESH_MS) } });
   const accessToken = jwt.sign({ sub: userId }, env.JWT_SECRET, { expiresIn: "15m" });

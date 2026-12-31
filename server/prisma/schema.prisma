@@ -1,182 +1,23 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
-enum Role {
-  MANAGER
-  EMPLOYEE
-}
-enum Department {
-  DESIGN
-  VIDEO
-  SALES
-}
-enum ProjectStatus {
-  PLANNING
-  ACTIVE
-  ON_HOLD
-  COMPLETED
-}
-enum Priority {
-  LOW
-  MEDIUM
-  HIGH
-  URGENT
-}
-enum TaskStatus {
-  ASSIGNED
-  IN_PROGRESS
-  SUBMITTED
-  UNDER_REVIEW
-  REVISION_REQUIRED
-  APPROVED
-}
 
 model User {
-  id           String           @id @default(cuid())
+  id           String         @id @default(cuid())
   name         String
-  email        String           @unique
+  email        String         @unique
   passwordHash String
-  role         Role             @default(EMPLOYEE)
-  department   Department?
-  isActive     Boolean          @default(true)
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
-  projects     ProjectMember[]
-  tasks        TaskAssignee[]
-  attachments  TaskAttachment[]
-  submissions  TaskSubmission[] @relation("author")
-  reviews      TaskSubmission[] @relation("reviewer")
-  comments     Comment[]
-  notices      Notification[]
-  activity     ActivityLog[]
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
   tokens       RefreshToken[]
 }
-model Project {
-  id          String          @id @default(cuid())
-  title       String
-  description String          @db.Text
-  client      String
-  status      ProjectStatus   @default(PLANNING)
-  startDate   DateTime
-  deadline    DateTime
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  members     ProjectMember[]
-  tasks       Task[]
-  attachments TaskAttachment[]
-  @@index([status, deadline])
-}
-model ProjectMember {
-  projectId String
-  userId    String
-  createdAt DateTime @default(now())
-  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  user      User     @relation(fields: [userId], references: [id])
-  @@id([projectId, userId])
-}
-model Task {
-  id          String           @id @default(cuid())
-  projectId   String
-  title       String
-  description String           @db.Text
-  priority    Priority         @default(MEDIUM)
-  status      TaskStatus       @default(ASSIGNED)
-  startDate   DateTime
-  deadline    DateTime
-  createdAt   DateTime         @default(now())
-  updatedAt   DateTime         @updatedAt
-  project     Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  assignees   TaskAssignee[]
-  attachments TaskAttachment[]
-  submissions TaskSubmission[]
-  comments    Comment[]
-  activity    ActivityLog[]
-  @@index([projectId, status])
-  @@index([deadline])
-}
-model TaskAssignee {
-  taskId String
-  userId String
-  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  user   User   @relation(fields: [userId], references: [id])
-  @@id([taskId, userId])
-  @@index([userId])
-}
-// Reference file for a project (taskId null) or one of its tasks
-model TaskAttachment {
-  id         String   @id @default(cuid())
-  projectId  String
-  taskId     String?
-  uploaderId String
-  objectKey  String   @unique
-  fileName   String
-  mimeType   String
-  size       BigInt
-  createdAt  DateTime @default(now())
-  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  task       Task?    @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  uploader   User     @relation(fields: [uploaderId], references: [id])
-}
-model TaskSubmission {
-  id         String           @id @default(cuid())
-  taskId     String
-  authorId   String
-  version    Int
-  note       String?          @db.Text
-  feedback   String?          @db.Text
-  reviewerId String?
-  reviewedAt DateTime?
-  createdAt  DateTime         @default(now())
-  task       Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  author     User             @relation("author", fields: [authorId], references: [id])
-  reviewer   User?            @relation("reviewer", fields: [reviewerId], references: [id])
-  files      SubmissionFile[]
-  @@unique([taskId, version])
-}
-model SubmissionFile {
-  id           String         @id @default(cuid())
-  submissionId String
-  objectKey    String         @unique
-  fileName     String
-  mimeType     String
-  size         BigInt
-  submission   TaskSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
-}
-model Comment {
-  id        String   @id @default(cuid())
-  taskId    String
-  authorId  String
-  body      String   @db.Text
-  createdAt DateTime @default(now())
-  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  author    User     @relation(fields: [authorId], references: [id])
-  @@index([taskId, createdAt])
-}
-model Notification {
-  id        String    @id @default(cuid())
-  userId    String
-  type      String
-  message   String
-  link      String?
-  readAt    DateTime?
-  createdAt DateTime  @default(now())
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  @@index([userId, readAt, createdAt])
-}
-model ActivityLog {
-  id        String   @id @default(cuid())
-  taskId    String
-  actorId   String
-  action    String
-  createdAt DateTime @default(now())
-  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
-  actor     User     @relation(fields: [actorId], references: [id])
-  @@index([taskId, createdAt])
-}
+
 model RefreshToken {
   id        String    @id @default(cuid())
   userId    String
@@ -185,5 +26,6 @@ model RefreshToken {
   revokedAt DateTime?
   createdAt DateTime  @default(now())
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }
