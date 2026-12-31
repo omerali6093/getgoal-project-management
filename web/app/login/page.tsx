@@ -85,7 +85,7 @@ export default function Login () {
     <main>
       <aside>
         <CheckSquare size={56} />
-        <p>TeamFlow</p>
+        <p>GetGoal Workspace</p>
         <p>Work together. Get more done.</p>
       </aside>
       {user ? (
