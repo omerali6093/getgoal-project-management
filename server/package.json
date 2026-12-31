@@ -6,8 +6,7 @@
     "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",
     "start": "node --env-file=.env dist/index.js",
-    "migrate": "prisma migrate dev",
-    "seed": "tsx --env-file=.env prisma/seed.ts"
+    "migrate": "prisma migrate dev"
   },
   "dependencies": {
     "@prisma/client": "^6",

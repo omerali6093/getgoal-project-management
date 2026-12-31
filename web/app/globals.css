@@ -1,4 +1,3 @@
-@import "tailwindcss";
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:90px 16px 32px;font-family:Urbanist,system-ui,sans-serif;color:#fff;background:#02040a;overflow-x:hidden}
@@ -8,11 +7,11 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 main{position:relative;z-index:1;width:min(100%,840px);display:grid;grid-template-columns:2fr 3fr;gap:14px;padding:14px;border-radius:30px;border:1px solid #8fd8ff33;background:linear-gradient(180deg,#3fb6ffb0,#0d4b8c66 30%,#0a142399 70%);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:inset 0 1px 0 #c9f1ff99,0 0 70px #1ea0ff55,0 30px 60px #000c}
 aside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px 20px;text-align:center}
 aside svg{width:76px;height:76px;padding:17px;border-radius:24px;background:#ffffff1f;border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #fff8,0 14px 30px #0006}
-aside b{font-size:32px;font-weight:600}
 @media(max-width:640px){main{grid-template-columns:1fr}}
 h1{margin:0;font-size:28px;font-weight:500}
 aside p{margin:0;color:#e0f4ff}
 main form{position:relative;display:grid;align-content:center;gap:14px;min-height:430px;padding:36px;border-radius:22px;background:#0b111dd9;border:1px solid #ffffff14;box-shadow:0 14px 30px #0008}
+main .auth-confirmation{position:relative;display:grid;align-content:center;gap:14px;min-height:260px;padding:36px;border-radius:22px;background:#0b111dd9;border:1px solid #ffffff14;box-shadow:0 14px 30px #0008}
 main form::before{content:"";position:absolute;top:-1px;right:22px;width:55%;height:1px;background:linear-gradient(90deg,transparent,#fff)}
 main form::after{content:"";position:absolute;top:-13px;right:10px;width:26px;height:26px;background:#fff;clip-path:polygon(50% 0,55% 45%,100% 50%,55% 55%,50% 100%,45% 55%,0 50%,45% 45%);filter:drop-shadow(0 0 7px #7dd3fc)}
 .f{display:flex;padding:0 16px;border-radius:14px;background:#1b2436;border:1px solid #ffffff12}
@@ -22,16 +21,11 @@ input::placeholder{color:#9aa6bd}
 button{font:inherit;cursor:pointer;color:#fff}
 .f button{border:0;background:none;color:#7dd3fc}
 .go{border:0;border-radius:14px;padding:14px;font-weight:600;color:#03121f;background:linear-gradient(180deg,#8adcff,#3aaeff);box-shadow:inset 0 1px 0 #fff,0 8px 26px #2ea8ff66}
-small{text-align:center;color:#9aa6bd;font-size:14px}
 .f{align-items:center;gap:12px}
 aside p:first-of-type:not(:last-of-type){font-size:32px;font-weight:600}
 main form>p{margin:0;text-align:center;font-size:14px;color:#9aa6bd}
 main form>p[role=alert]{color:#fca5a5}
+main .auth-confirmation>p{margin:0;text-align:center;font-size:14px;color:#9aa6bd}
+main .auth-confirmation>p[role=alert]{color:#fca5a5}
 .switch{padding:0;border:0;background:none;color:#7dd3fc;text-decoration:underline}
-main>p{align-self:center;padding:36px;font-size:18px}
 .go:disabled{opacity:.6}
-.shell{position:relative;z-index:1;width:min(100%,900px);align-self:flex-start;display:grid;gap:16px}
-.glass{padding:20px;border-radius:22px;background:#0b111dcc;border:1px solid #8fd8ff30;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 #ffffff25,0 14px 40px #0008}
-.bar{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border-radius:99px;padding:14px 24px}
-.in{width:100%;padding:12px;border-radius:12px;background:#1b2436;border:1px solid #ffffff20;color:#fff;font:inherit}
-.shell form{display:grid;gap:10px;margin-top:12px}

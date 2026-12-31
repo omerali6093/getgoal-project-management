@@ -1,5 +1,4 @@
 import type { RequestHandler } from 'express'
-import type { Role } from '@prisma/client'
 import jwt from 'jsonwebtoken'
 import { env } from '../config/env'
 import { db } from '../database/db'
@@ -19,17 +18,9 @@ export const authenticate: RequestHandler = async (req, res, next) => {
   }
   const user = await db.user.findUnique({
     where: { id },
-    select: { id: true, role: true, isActive: true }
+    select: { id: true, name: true, email: true, isActive: true }
   })
   if (!user?.isActive) throw new HttpError(401, 'Sign in again')
-  res.locals.user = user
+  res.locals.user = { id: user.id, name: user.name, email: user.email }
   next()
 }
-
-export const requireRole =
-  (role: Role): RequestHandler =>
-  (_req, res, next) => {
-    if (res.locals.user?.role !== role)
-      throw new HttpError(403, 'You don’t have access')
-    next()
-  }

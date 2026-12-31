@@ -4,13 +4,11 @@ import express, { type ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
 import { env } from "./config/env";
 import { authRouter } from "./routes/auth";
-import { workRouter } from "./routes/work";
 import { HttpError } from "./services/auth";
 
 const app = express();
 app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }), express.json(), cookieParser());
 app.use("/api/auth", authRouter);
-app.use("/api", workRouter);
 
 const onError: ErrorRequestHandler = (err, _req, res, _next) => {
   const status = err instanceof ZodError ? 400 : err instanceof HttpError ? err.status : 500;
