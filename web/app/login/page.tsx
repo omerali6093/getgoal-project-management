@@ -1,6 +1,7 @@
 'use client'
 import { useState, type FormEvent } from 'react'
 import { CheckSquare, Eye, EyeOff, Lock, Mail } from 'lucide-react'
+import { apiUrl } from '../../lib/api'
 
 export default function Login () {
   const [show, setShow] = useState(false)
@@ -21,7 +22,7 @@ export default function Login () {
         throw new Error('Passwords do not match')
       formData.delete('confirmPassword')
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/auth/${mode === 'login' ? 'login' : 'register'}`,
+        `${apiUrl()}/auth/${mode === 'login' ? 'login' : 'register'}`,
         {
           method: 'POST',
           credentials: 'include',

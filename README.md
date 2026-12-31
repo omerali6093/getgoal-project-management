@@ -10,6 +10,8 @@ Needs Node 22 and MySQL 8.
     cd web && cp .env.example .env.local
     npm install && npm run dev          # http://localhost:3000
 
+For a local web development server, the API defaults to `http://localhost:4000/api`. Set `NEXT_PUBLIC_API_URL` in `web/.env.local` when the API runs elsewhere, and restart Next.js after changing it. Production builds require `NEXT_PUBLIC_API_URL` to be configured.
+
 Sign in as manager@teamflow.local with your SEED_PASSWORD.
 Production: `npm run build && npm start` in each folder (run `npx prisma migrate deploy` first).
 
