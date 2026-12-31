@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
 import { createHash, randomBytes } from "crypto";
+import { Prisma } from "@prisma/client";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 import { db } from "../database/db";
@@ -24,6 +25,25 @@ export async function login(email: string, password: string) {
   if (!user?.isActive || !(await bcrypt.compare(password, user.passwordHash)))
     throw new HttpError(401, "Email or password is incorrect");
   return issue(user.id);
+}
+
+export async function register(name: string, email: string, password: string) {
+  let userId: string;
+  try {
+    const user = await db.user.create({
+      data: { name, email, passwordHash: await bcrypt.hash(password, 12) },
+      select: { id: true },
+    });
+    userId = user.id;
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    )
+      throw new HttpError(409, "That email is already in use");
+    throw error;
+  }
+  return issue(userId);
 }
 
 export async function refresh(token: string) {

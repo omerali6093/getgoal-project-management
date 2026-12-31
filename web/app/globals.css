@@ -27,6 +27,7 @@ small{text-align:center;color:#9aa6bd;font-size:14px}
 aside p:first-of-type:not(:last-of-type){font-size:32px;font-weight:600}
 main form>p{margin:0;text-align:center;font-size:14px;color:#9aa6bd}
 main form>p[role=alert]{color:#fca5a5}
+.switch{padding:0;border:0;background:none;color:#7dd3fc;text-decoration:underline}
 main>p{align-self:center;padding:36px;font-size:18px}
 .go:disabled{opacity:.6}
 .shell{position:relative;z-index:1;width:min(100%,900px);align-self:flex-start;display:grid;gap:16px}

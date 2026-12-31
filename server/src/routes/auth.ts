@@ -3,7 +3,7 @@ import rateLimit from 'express-rate-limit'
 import { env } from '../config/env'
 import { authenticate } from '../middlewares/auth'
 import * as auth from '../services/auth'
-import { loginSchema } from '../validators/auth'
+import { loginSchema, registerSchema } from '../validators/auth'
 
 const cookie: CookieOptions = {
   httpOnly: true,
@@ -26,6 +26,14 @@ authRouter.post(
   async (req, res) => {
     const { email, password } = loginSchema.parse(req.body)
     send(res, await auth.login(email, password))
+  }
+)
+authRouter.post(
+  '/register',
+  rateLimit({ windowMs: 15 * 60_000, limit: 5 }),
+  async (req, res) => {
+    const { name, email, password } = registerSchema.parse(req.body)
+    send(res.status(201), await auth.register(name, email, password))
   }
 )
 authRouter.post('/refresh', async (req, res) => {
