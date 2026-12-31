@@ -1,6 +1,6 @@
 # TeamFlow
 
-Built: sign-in, team, projects, task creation and start. Not yet: files, submissions, reviews, comments, notifications, profile, tests.
+Built: sign-up, sign-in, team, projects, task creation and start. Not yet: files, submissions, reviews, comments, notifications, profile, tests.
 
 Needs Node 22 and MySQL 8.
 
@@ -15,6 +15,7 @@ Production: `npm run build && npm start` in each folder (run `npx prisma migrate
 
 ## API (/api/auth)
 - POST /login `{email,password}`: returns user and access token, sets refresh cookie
+- POST /register `{name,email,password}`: creates an employee account and signs in; passwords must be at least 10 characters
 - POST /refresh: rotates the refresh cookie
 - POST /logout
 - GET /me: needs `Authorization: Bearer <token>`
