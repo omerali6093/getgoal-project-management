@@ -1,7 +1,9 @@
 'use client'
 import { useEffect, useState, type FormEvent } from 'react'
-import {Eye, EyeOff, Lock, Mail } from 'lucide-react'
+import Image from 'next/image'
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react'
 import { apiUrl, restore, type User } from '../../lib/api'
+import getgoalLogo from '../../assets/getgoal-logo.png'
 
 export default function Login () {
   const [show, setShow] = useState(false)
@@ -86,7 +88,12 @@ export default function Login () {
   return (
     <main className='relative z-10 grid w-full max-w-[840px] grid-cols-1 gap-[14px] rounded-[30px] border border-[#8fd8ff33] bg-[linear-gradient(180deg,#3fb6ffb0,#0d4b8c66_30%,#0a142399_70%)] p-[14px] shadow-[inset_0_1px_0_#c9f1ff99,0_0_70px_#1ea0ff55,0_30px_60px_#000c] backdrop-blur-[26px] backdrop-saturate-[160%] sm:grid-cols-[2fr_3fr]'>
       <aside className='flex flex-col items-center justify-center gap-3 px-5 py-8 text-center'>
-        <img src="./assets/getgoal-logo.png" alt="getgoal-logo" />
+        <Image
+          src={getgoalLogo}
+          alt='GetGoal logo'
+          priority
+          className='h-auto w-48 object-contain'
+        />
         <p className='m-0 text-[26px] font-semibold text-[#e0f4ff]'>
           GetGoal Workspace
         </p>
